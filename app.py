@@ -16,7 +16,7 @@ from agents.graph import build_graph, run_turn
 from data_layer import ensure_study_data
 from tools import build_report_index
 
-# --- Header + example prompts (BUILD_PROMPT §8/§9) -------------------------------------------
+# --- Header + example prompts ---------------------------------------------------------------
 HEADER = """
 # 🧪 N-of-1 Trial Intelligence — Study 47731
 **A multi-agent research assistant for a 100-day Beef vs Whey protein crossover trial (n=102, gut symptoms).**

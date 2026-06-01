@@ -29,7 +29,7 @@ load_dotenv(ENV_PATH)
 # The provided .env ships the LangSmith key under a typo'd name (LANGSMITH_API_KEY_KEY).
 # LangSmith's tracer only reads LANGSMITH_API_KEY, so copy the value over if the canonical name
 # is unset. After this, tracing activates purely from LANGSMITH_TRACING / LANGSMITH_API_KEY /
-# LANGSMITH_PROJECT with no further code.  (Change noted per BUILD_PROMPT §1.)
+# LANGSMITH_PROJECT with no further code.
 if not os.getenv("LANGSMITH_API_KEY"):
     _typo_key = os.getenv("LANGSMITH_API_KEY_KEY")
     if _typo_key:
@@ -88,7 +88,7 @@ def get_llm(temperature: float = 0.0):
     """Build the chat LLM.
 
     Reads GOOGLE_API_KEY explicitly and passes it as api_key= so there is no ambiguity between
-    GOOGLE_API_KEY and GEMINI_API_KEY auto-detection (per BUILD_PROMPT §1).
+    GOOGLE_API_KEY and GEMINI_API_KEY auto-detection.
     """
     from langchain_google_genai import ChatGoogleGenerativeAI
 

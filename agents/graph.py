@@ -20,7 +20,7 @@ import warnings
 import config  # noqa: F401  — MUST be first: loads .env + normalizes LANGSMITH_* before the imports below
 
 from langgraph.checkpoint.memory import InMemorySaver
-# NOTE (import adaptation, per BUILD_PROMPT §2): in langgraph 1.x, create_react_agent is deprecated
+# NOTE (import adaptation): in langgraph 1.x, create_react_agent is deprecated
 # in favor of `langchain.agents.create_agent` (slated for removal in V2.0). We deliberately keep the
 # langgraph.prebuilt constructor because (a) the assignment specifies it and (b) langgraph-supervisor
 # 0.0.31 is built against it — it is fully functional on the installed langgraph 1.2.2. The modern
@@ -33,7 +33,7 @@ from langgraph_supervisor import create_supervisor
 
 from tools import LITERATURE_TOOLS, REPORT_TOOLS, STATS_TOOLS
 
-# --- Specialist prompts (focused, per BUILD_PROMPT §7.1) -------------------------------------
+# --- Specialist prompts (focused) -------------------------------------
 LITERATURE_PROMPT = (
     "You are the literature specialist for Study 47731 (Beef vs Whey protein crossover, gut symptoms). "
     "You research clinical evidence on protein interventions (whey, beef, dairy) and gastrointestinal "
@@ -62,7 +62,7 @@ REPORT_PROMPT = (
     "MUST begin with the line 'DRAFT — for human review' on its own first line, before anything else."
 )
 
-# --- Supervisor prompt (per BUILD_PROMPT §7.2) -----------------------------------------------
+# --- Supervisor prompt -----------------------------------------------
 SUPERVISOR_PROMPT = (
     "You are the supervisor of a clinical-trial research team for Study 47731 "
     "(Beef vs Whey crossover, gut symptoms). Route each request to exactly ONE specialist "
