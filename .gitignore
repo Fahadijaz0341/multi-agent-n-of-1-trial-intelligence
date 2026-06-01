@@ -1,0 +1,37 @@
+# Secrets — NEVER commit API keys (.env holds GOOGLE_API_KEY, TAVILY_API_KEY, LANGSMITH_*)
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+
+# Generated data (regenerated on first run if absent)
+# Comment the next line out if you want to commit the synthetic dataset.
+# data/study_47731.csv
+
+# FAISS / local indexes
+*.faiss
+*.index
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/
+
+# Claude Code local project files (never publish)
+.claude/
+CLAUDE.local.md
+
+# Internal build spec — kept locally, not published to the repo
+BUILD_PROMPT.md
+
+# Gradio runtime artifacts & logs
+.gradio/
+flagged/
+*.log
